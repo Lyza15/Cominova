@@ -1,305 +1,589 @@
-/* ========================================
-   COMINOVA - Comic Trinova Website
-   JavaScript
-   ======================================== */
+(() => {
+  "use strict";
 
-document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // ========== Preloader ==========
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                preloader.classList.add('hidden');
-            }, 800);
-        });
-        // Fallback: hide preloader after 3 seconds
-        setTimeout(() => {
-            preloader.classList.add('hidden');
-        }, 3000);
+  /* ========================================================================
+     Data
+     ======================================================================== */
+
+  const SCHEDULE_DATA = {
+    day1: [
+      {
+        time: "10:30 — 11:00",
+        title: "Opening Speech",
+        description: "Q&A Session With Gilang Novrizal san",
+      },
+      {
+        time: "11:30 — 12:30",
+        title: "Muse Indonesia",
+        description: "Anime Screening: Wandering Witch Elaina S2",
+      },
+      {
+        time: "13:00 — 14:00",
+        title: "BanG Dream! Girls Band Party!",
+        description: "Talk Stage with Aiba Aina (Voice of Yukina Minato)",
+      },
+      {
+        time: "14:20 — 15:30",
+        title: "Cosplay Competition",
+        description: "Cosplay competition for public",
+      },
+      {
+        time: "15:30 — 17:30",
+        title: "Main Stage Closed",
+        description: "Main Stage Hall 6 closed for public",
+      },
+      {
+        time: "17:30 — 19:00",
+        title: "Concert",
+        description: "BanG Dream! Girls Band Party! Live Performance Roselia",
+      },
+    ],
+    day2: [
+      {
+        time: "12:00 — 13:00",
+        title: "Hololive Talkshow",
+        description: "Talk Stage with Motoaki Yanigo (Yagoo)",
+      },
+      {
+        time: "13:00 — 14:00",
+        title: "Stage Talkshow",
+        description: "Ploopy animation: from sketch to screen",
+      },
+      {
+        time: "13:30 — 14:30",
+        title: "Hotpot Cinema",
+        description: "Animation talkshow with Hotpot Cinema",
+      },
+      {
+        time: "14:20 — 15:30",
+        title: "Stage Panel",
+        description: "Vestia Zeta & Kaela Kovalskia Talkshow",
+      },
+      {
+        time: "16:30 — 17:30",
+        title: "Main Stage Closed",
+        description: "Main Stage Hall 6 closed for public",
+      },
+      {
+        time: "17:30 — 19:00",
+        title: "Concert",
+        description: "Hololive Indonesia 7th anniversary Live",
+      },
+    ],
+  };
+
+  const CIRCLES_DATA = [
+    { 
+      name: "Fanmate", 
+      type: "Original", 
+      work: "Creator Community", 
+      mark: "EN",
+      image: "img/fanmate.jpg",
+    },
+    { 
+      name: "KyouHobbyShop", 
+      type: "Goods", 
+      work: "Official Merchandise", 
+      mark: "KH",
+      image: "img/kyou.png",
+    },
+    { 
+      name: "Shikisai", 
+      type: "Illustration", 
+      work: "Artbook, Manga, Goods",  
+      mark: "SK",
+      image: "img/shikisai.jpg", 
+    },
+    {
+      name: "DG X Tahilalats",
+      type: "Doujinshi",
+      work: "Goods, Doujinshi, Top Up Platform",
+      mark: "NC",
+      image: "img/dgxtahilalats.jpg",
+    },
+    { 
+      name: "Thania", 
+      type: "Doujinshi", 
+      work: "Doujinshi, Postcard, Goods", 
+      mark: "OK",
+      image: "img/thania.jpg",
+    },
+    { 
+      name: "Hololive", 
+      type: "Original", 
+      work: "Official Merchandise, Plushies, Goods", 
+      mark: "HL",
+      image: "img/hololive.jpg",
+    },
+    { 
+      name: "Phoenix Gramedia", 
+      type: "Illustration", 
+      work: "Novel Books, Manga, Goods", 
+      mark: "PG",
+      image: "img/phoenixgramedia.jpeg",
+    },
+    { 
+      name: "Yumekawaya", 
+      type: "Goods", 
+      work: "Standees, Keychains, Acrylics", 
+      mark: "YK",
+      image: "img/yumekawaya.png"
+    },
+  ];
+
+  /* ========================================================================
+     Helpers
+     ======================================================================== */
+
+  const HTML_ESCAPE_MAP = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char]);
+  }
+
+  /* ========================================================================
+     Loading Screen (Preloader)
+     ======================================================================== */
+
+  function initPreloader() {
+    const preloader = document.querySelector("#preloader");
+    const progressBar = document.querySelector("#preloader-bar");
+    const percentLabel = document.querySelector("#preloader-percent");
+
+    function finishLoading() {
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("is-loaded");
+
+      if (preloader) {
+        preloader.classList.add("is-hidden");
+        preloader.setAttribute("aria-hidden", "true");
+      }
     }
 
-    // ========== Navigation ==========
-    const navbar = document.getElementById('navbar');
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    const mobileOverlay = document.getElementById('mobileOverlay');
-    const navAnchors = document.querySelectorAll('.nav-links a');
-
-    if (navbar) {
-        // Scroll effect
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+    if (!preloader || prefersReducedMotion) {
+      finishLoading();
+      return;
     }
 
-    if (hamburger && navLinks && mobileOverlay) {
-        // Mobile menu
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            mobileOverlay.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-        });
+    const startTime = performance.now();
+    const minDuration = 950;
+    const maxFallback = 3000;
+    let progress = 0;
+    let pageLoaded = document.readyState === "complete";
+    let isDone = false;
 
-        const closeMenu = () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            mobileOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        };
-
-        mobileOverlay.addEventListener('click', closeMenu);
-        navAnchors.forEach(a => a.addEventListener('click', closeMenu));
+    function updateProgress(value) {
+      progress = Math.min(100, Math.round(value));
+      if (progressBar) progressBar.style.width = `${progress}%`;
+      if (percentLabel) percentLabel.textContent = `${progress}%`;
     }
 
-    // Active nav link on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const onScroll = () => {
-        const scrollY = window.scrollY + 150;
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-            const link = document.querySelector(`.nav-links a[href="#${id}"]`);
-            if (link) {
-                if (scrollY >= top && scrollY < top + height) {
-                    navAnchors.forEach(a => a.classList.remove('active'));
-                    link.classList.add('active');
-                }
-            }
-        });
-    };
-    window.addEventListener('scroll', onScroll);
-
-    // ========== Countdown Timer ==========
-    const eventDate = new Date('2026-12-21T10:00:00+07:00').getTime();
-
-    const updateCountdown = () => {
-        const now = new Date().getTime();
-        const diff = eventDate - now;
-
-        const daysEl = document.getElementById('days');
-        const hoursEl = document.getElementById('hours');
-        const minutesEl = document.getElementById('minutes');
-        const secondsEl = document.getElementById('seconds');
-
-        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-        if (diff <= 0) {
-            daysEl.textContent = '00';
-            hoursEl.textContent = '00';
-            minutesEl.textContent = '00';
-            secondsEl.textContent = '00';
-            return;
-        }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        daysEl.textContent = String(days).padStart(2, '0');
-        hoursEl.textContent = String(hours).padStart(2, '0');
-        minutesEl.textContent = String(minutes).padStart(2, '0');
-        secondsEl.textContent = String(seconds).padStart(2, '0');
-    };
-
-    if (document.getElementById('days')) {
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+    function completePreloader() {
+      if (isDone) return;
+      isDone = true;
+      updateProgress(100);
+      window.setTimeout(finishLoading, 220);
     }
 
-    // ========== Hero Particles ==========
-    const particlesContainer = document.getElementById('particles');
-    const createParticles = () => {
-        if (!particlesContainer) return;
-        for (let i = 0; i < 50; i++) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.width = Math.random() * 4 + 2 + 'px';
-            particle.style.height = particle.style.width;
-            particle.style.animationDuration = Math.random() * 10 + 8 + 's';
-            particle.style.animationDelay = Math.random() * 10 + 's';
-            particle.style.opacity = Math.random() * 0.5 + 0.1;
-            particlesContainer.appendChild(particle);
-        }
-    };
-    createParticles();
-
-    // ========== Stat Counter Animation ==========
-    const animateCounters = () => {
-        const counters = document.querySelectorAll('.stat-number[data-count]');
-        counters.forEach(counter => {
-            if (counter.dataset.animated) return;
-            const target = parseInt(counter.dataset.count);
-            const duration = 2000;
-            const step = Math.ceil(target / (duration / 16));
-            let current = 0;
-
-            const rect = counter.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                counter.dataset.animated = 'true';
-                const timer = setInterval(() => {
-                    current += step;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    counter.textContent = current.toLocaleString('id-ID');
-                }, 16);
-            }
-        });
-    };
-    window.addEventListener('scroll', animateCounters);
-
-    // ========== Catalog Data & Rendering ==========
-    const circleData = [
-        { name: 'Ichigowarano', code: 'A-01', fandom: 'Original Illustration', color: '#ff6b6b', initial: 'IG' },
-        { name: 'Soykune', code: 'A-05', fandom: 'Original Illustration', color: '#a29bfe', initial: 'SK' },
-        { name: 'Oishikunare', code: 'B-12', fandom: 'Artbook, Goods', color: '#00b894', initial: 'OK' },
-        { name: 'Aika Sesilia', code: 'B-03', fandom: 'Cosplayer, Goods', color: '#fd79a8', initial: 'AS' },
-        { name: 'Airine Panpan', code: 'C-08', fandom: 'Cosplayer, Goods', color: '#fdcb6e', initial: 'AP' },
-        { name: 'Xiao Yukiko', code: 'C-15', fandom: 'Cosplayer, Artbook, Goods', color: '#74b9ff', initial: 'XY' },
-        { name: 'Ryukku_cos', code: 'D-02', fandom: 'Cosplayer, Artbook, Goods', color: '#e17055', initial: 'RC' },
-        { name: 'Inkwell Studio', code: 'D-10', fandom: 'manga', color: '#636e72', initial: 'IS' },
-        { name: 'Aurora Circle', code: 'E-04', fandom: 'game', color: '#6c5ce7', initial: 'AC' },
-        { name: 'Kitsune Lab', code: 'E-07', fandom: 'vtuber', color: '#e84393', initial: 'KL' },
-        { name: 'Nebula Arts', code: 'F-01', fandom: 'original', color: '#0984e3', initial: 'NA' },
-        { name: 'Panda Press', code: 'F-06', fandom: 'anime', color: '#00cec9', initial: 'PP' },
-    ];
-
-    const catalogGrid = document.getElementById('catalogGrid');
-    const filterTags = document.querySelectorAll('.filter-tag');
-    const searchInput = document.getElementById('catalogSearch');
-
-    if (catalogGrid) {
-        const renderCatalog = (data) => {
-            catalogGrid.innerHTML = '';
-            data.forEach(circle => {
-                const card = document.createElement('div');
-                card.className = 'catalog-card';
-                card.dataset.fandom = circle.fandom;
-                card.innerHTML = `
-                    <div class="catalog-card-header">
-                        <div class="catalog-avatar" style="background: ${circle.color};">${circle.initial}</div>
-                        <div class="catalog-card-info">
-                            <h4>${circle.name}</h4>
-                            <span class="catalog-card-code">Booth: ${circle.code}</span>
-                        </div>
-                    </div>
-                    <span class="catalog-card-fandom">${circle.fandom}</span>
-                `;
-                catalogGrid.appendChild(card);
-            });
-        };
-
-        renderCatalog(circleData);
-
-        // Filter
-        filterTags.forEach(tag => {
-            tag.addEventListener('click', () => {
-                filterTags.forEach(t => t.classList.remove('active'));
-                tag.classList.add('active');
-                const filter = tag.dataset.filter;
-                const filtered = filter === 'all' 
-                    ? circleData 
-                    : circleData.filter(c => c.fandom === filter);
-                renderCatalog(filtered);
-            });
-        });
-
-        if (searchInput) {
-            // Search
-            searchInput.addEventListener('input', (e) => {
-                const query = e.target.value.toLowerCase();
-                const filtered = circleData.filter(c => 
-                    c.name.toLowerCase().includes(query) || 
-                    c.code.toLowerCase().includes(query) || 
-                    c.fandom.toLowerCase().includes(query)
-                );
-                // Reset filter tags
-                filterTags.forEach(t => t.classList.remove('active'));
-                const allFilter = document.querySelector('.filter-tag[data-filter="all"]');
-                if (allFilter) allFilter.classList.add('active');
-                renderCatalog(filtered);
-            });
-        }
-    }
-
-    // ========== Contact Form ==========
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const formContainer = contactForm.parentElement;
-            formContainer.innerHTML = `
-                <div class="form-success">
-                    <i class="fas fa-check-circle"></i>
-                    <h3>Pesan Terkirim!</h3>
-                    <p>Terima kasih telah menghubungi kami. Tim Cominova akan segera merespons pesanmu.</p>
-                </div>
-            `;
-        });
-    }
-
-    // ========== Back to Top ==========
-    const backToTop = document.getElementById('backToTop');
-    if (backToTop) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
-        });
-
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // ========== Scroll Reveal Animation ==========
-    const revealElements = () => {
-        const elements = document.querySelectorAll(
-            '.section-header, .feature-card, .timeline-item, .ticket-card, ' +
-            '.circle-banner, .catalog-search, .gallery-item, .venue-card, ' +
-            '.contact-form-container, .contact-info-container'
-        );
-        
-        elements.forEach(el => {
-            if (!el.classList.contains('reveal')) {
-                el.classList.add('reveal');
-            }
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight - 50) {
-                el.classList.add('visible');
-            }
-        });
-    };
-
-    window.addEventListener('scroll', revealElements);
-    window.addEventListener('load', revealElements);
-    revealElements();
-
-    // ========== Smooth scroll for all anchor links ==========
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+    window.addEventListener("load", () => {
+      pageLoaded = true;
     });
 
-});
+    const fallbackTimer = window.setTimeout(() => {
+      pageLoaded = true;
+      completePreloader();
+    }, maxFallback);
+
+    function tick(now) {
+      if (isDone) return;
+
+      const elapsed = now - startTime;
+      const target = pageLoaded ? 100 : 90;
+      const step = Math.max(0.8, (target - progress) * 0.12);
+      updateProgress(Math.min(target, progress + step));
+
+      if (pageLoaded && elapsed >= minDuration && progress >= 98) {
+        window.clearTimeout(fallbackTimer);
+        completePreloader();
+        return;
+      }
+
+      window.requestAnimationFrame(tick);
+    }
+
+    window.requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     Scroll Progress & Header State
+     ======================================================================== */
+
+  function initScrollEffects() {
+    const header = document.querySelector(".site-header");
+    const progressBar = document.querySelector("#scroll-progress");
+    let ticking = false;
+
+    function updateScrollUI() {
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollY > 40);
+      }
+
+      if (progressBar) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = maxScroll > 0 ? Math.min(100, (scrollY / maxScroll) * 100) : 0;
+        progressBar.style.width = `${percent}%`;
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    updateScrollUI();
+  }
+
+  /* ========================================================================
+     Scroll Reveal Animations
+     ======================================================================== */
+
+  function initScrollReveal() {
+    const revealSelectors = [
+      ".section-kicker",
+      ".section-heading",
+      ".about-grid > div",
+      ".feature-card",
+      ".ticket-card",
+      ".catalog-tools",
+      ".gallery-tile",
+      ".register-aside",
+      ".registration-form",
+      ".venue-grid > div",
+      ".venue-card",
+      ".contact-inner > div",
+      ".schedule-note",
+      ".fine-print",
+      ".catalog-note",
+    ];
+
+    const staggerGroups = [".feature-card", ".ticket-card", ".gallery-tile"];
+    const targets = document.querySelectorAll(revealSelectors.join(", "));
+
+    if (targets.length === 0) return;
+
+    staggerGroups.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((el, index) => {
+        el.style.setProperty("--reveal-delay", `${index * 90}ms`);
+      });
+    });
+
+    targets.forEach((el) => el.classList.add("reveal"));
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -36px 0px",
+      }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  /* ========================================================================
+     Schedule Tabs
+     ======================================================================== */
+
+  function initSchedule() {
+    const scheduleContainer = document.querySelector("#schedule");
+    const dayTabs = document.querySelectorAll(".day-tab");
+
+    if (!scheduleContainer || dayTabs.length === 0) return;
+
+    function renderSchedule(dayKey) {
+      const items = SCHEDULE_DATA[dayKey] || [];
+      scheduleContainer.innerHTML = items
+        .map(
+          (item, index) => `
+            <article class="event-row card-enter" style="--enter-delay: ${index * 55}ms">
+              <div class="event-time">${escapeHtml(item.time)}</div>
+              <div class="event-info">
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.description)}</p>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    dayTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        dayTabs.forEach((otherTab) => {
+          otherTab.classList.remove("active");
+          otherTab.setAttribute("aria-selected", "false");
+        });
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderSchedule(tab.dataset.day);
+      });
+    });
+
+    renderSchedule("day1");
+  }
+
+  /* ========================================================================
+     Circles Catalog (Search & Category Filter)
+     ======================================================================== */
+
+  function initCircles() {
+    const circleGrid = document.querySelector("#circle-grid");
+    const searchInput = document.querySelector("#circle-search");
+    const filterButtons = document.querySelectorAll(".filter");
+
+    if (!circleGrid || !searchInput) return;
+
+    let activeFilter = "All";
+
+    function renderCircles() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = CIRCLES_DATA.filter((circle) => {
+        const matchesCategory = activeFilter === "All" || circle.type === activeFilter;
+        const searchable = `${circle.name} ${circle.type} ${circle.work}`.toLowerCase();
+        return matchesCategory && searchable.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        circleGrid.innerHTML =
+          '<div class="empty-state card-enter">Belum ada circle yang cocok. Coba kata kunci atau kategori lain.</div>';
+        return;
+      }
+
+      circleGrid.innerHTML = filtered
+        .map(
+          (circle, index) => `
+            <article class="circle-card card-enter" style="--enter-delay: ${index * 45}ms">
+              <div class="circle-art">
+                ${circle.image
+                  ? `<img src="${escapeHtml(circle.image)}" alt="${escapeHtml(circle.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"><span hidden>${escapeHtml(circle.mark)}</span>`
+                  : `<span>${escapeHtml(circle.mark)}</span>`}
+              </div>
+              <div class="circle-meta">
+                <small>${escapeHtml(circle.type.toUpperCase())}</small>
+                <h3>${escapeHtml(circle.name)}</h3>
+                <p>${escapeHtml(circle.work)}</p>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", renderCircles);
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter || "All";
+        renderCircles();
+      });
+    });
+
+    renderCircles();
+  }
+
+  /* ========================================================================
+     Mobile Navigation
+     ======================================================================== */
+
+  function initMobileNav() {
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".main-nav");
+
+    if (!menuButton || !nav) return;
+
+    function setMenuOpen(isOpen) {
+      nav.classList.toggle("open", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(!nav.classList.contains("open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+  }
+
+  /* ========================================================================
+     Background Music Toggle
+     ======================================================================== */
+
+  function initBackgroundMusic() {
+    const audio = document.querySelector("#background-audio");
+    const toggle = document.querySelector("#music-toggle");
+    const status = document.querySelector("#music-status");
+
+    if (!audio || !toggle || !status) return;
+
+    function setPlayingState(isPlaying) {
+      const label = isPlaying ? "Matikan backsound" : "Nyalakan backsound";
+      toggle.setAttribute("aria-pressed", String(isPlaying));
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    }
+
+    toggle.addEventListener("click", async () => {
+      status.hidden = true;
+
+      if (!audio.paused) {
+        audio.pause();
+        setPlayingState(false);
+        return;
+      }
+
+      try {
+        await audio.play();
+        setPlayingState(true);
+      } catch (error) {
+        setPlayingState(false);
+        status.textContent = "Audio belum tersedia. Tambahkan file audio/backsound.mp3.";
+        status.hidden = false;
+        console.error("Gagal memutar backsound Cominova.", error);
+      }
+    });
+  }
+
+  /* ========================================================================
+     Registration Form (Client-Side Validation & Integration Notice)
+     ======================================================================== */
+
+  function initRegistrationForm() {
+    const registrationForm = document.querySelector("#registration-form");
+    const feedback = document.querySelector("#form-feedback");
+
+    if (!registrationForm || !feedback) return;
+
+    registrationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!registrationForm.reportValidity()) return;
+
+      feedback.textContent =
+        "Form berhasil divalidasi di browser. Data belum terkirim ke panitia karena backend pendaftaran belum dihubungkan.";
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  /* ========================================================================
+     Ticket Checkout
+     ======================================================================== */
+
+  function initTicketCheckout() {
+    const checkout = document.querySelector("#ticket-checkout");
+    if (!checkout) return;
+
+    const ticketOptions = checkout.querySelectorAll('input[name="ticket"]');
+    const quantityInput = checkout.querySelector("#ticket-quantity");
+    const decreaseButton = checkout.querySelector("#quantity-minus");
+    const increaseButton = checkout.querySelector("#quantity-plus");
+    const summaryName = checkout.querySelector("#summary-ticket");
+    const summaryQuantity = checkout.querySelector("#summary-quantity");
+    const summaryPrice = checkout.querySelector("#summary-price");
+    const summaryTotal = checkout.querySelector("#summary-total");
+    const form = checkout.querySelector("#checkout-form");
+    const feedback = checkout.querySelector("#checkout-feedback");
+
+    const formatRupiah = (value) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+      }).format(value);
+
+    function updateSummary() {
+      const selected = checkout.querySelector('input[name="ticket"]:checked');
+      if (!selected) return;
+
+      const quantity = Math.max(1, Math.min(10, Number(quantityInput.value) || 1));
+      quantityInput.value = String(quantity);
+      const price = Number(selected.dataset.price);
+      const total = price * quantity;
+
+      summaryName.textContent = selected.dataset.name;
+      summaryQuantity.textContent = `${quantity} tiket`;
+      summaryPrice.textContent = formatRupiah(price);
+      summaryTotal.textContent = formatRupiah(total);
+    }
+
+    ticketOptions.forEach((option) => option.addEventListener("change", updateSummary));
+    decreaseButton.addEventListener("click", () => {
+      quantityInput.value = String(Math.max(1, Number(quantityInput.value) - 1));
+      updateSummary();
+    });
+    increaseButton.addEventListener("click", () => {
+      quantityInput.value = String(Math.min(10, Number(quantityInput.value) + 1));
+      updateSummary();
+    });
+    quantityInput.addEventListener("change", updateSummary);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const selected = checkout.querySelector('input[name="ticket"]:checked');
+      const name = form.elements.fullname.value.trim();
+      feedback.innerHTML =
+        `<strong>Pemesanan siap diproses.</strong><br>${escapeHtml(name)}, ${escapeHtml(selected.dataset.name)} sebanyak ${quantityInput.value} tiket berhasil divalidasi. Pembayaran belum dilakukan.`;
+      feedback.className = "checkout-feedback is-success";
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    updateSummary();
+  }
+
+  /* ========================================================================
+     Initialize App
+     ======================================================================== */
+
+  initPreloader();
+  initScrollEffects();
+  initScrollReveal();
+  initSchedule();
+  initCircles();
+  initMobileNav();
+  initBackgroundMusic();
+  initRegistrationForm();
+  initTicketCheckout();
+})();

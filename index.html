@@ -1,685 +1,545 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COMINOVA - Comic Trinova | Indonesia's Biggest Creative Market</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17132d">
+  <meta name="description" content="Cominova — ruang berkumpulnya kreator, penggemar anime, komik, ilustrasi, cosplay, dan pop culture. 15–16 Mei 2027, ICE BSD.">
+  <title>COMINOVA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("has-motion");</script>
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
-<body>
+<body class="is-loading">
+  <!-- Loading Screen -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Memuat halaman Cominova">
+    <div class="preloader-noise"></div>
+    <div class="preloader-ring"></div>
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <span>
+          <a href="hero"></a>
+          <img  class="preloader-logo" src="img/logo.png" alt="Cominova logo">
+          <small>COMIC TRINOVA · 2027</small>
+        </span>
+      </div>
+      <p class="preloader-tagline">ENTERING THE CREATIVE UNIVERSE</p>
+      <div class="preloader-track" aria-hidden="true">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>VOL. 01 // ICE BSD</span>
+        <span class="preloader-percent" id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
 
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="loader">
-            <span class="loader-text">COMINOVA</span>
-            <div class="loader-bar"></div>
-        </div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <span class="live-dot"></span>
+    THE CREATIVE UNIVERSE RETURNS
+    <span class="announcement-date">15—16 MAY 2027 · ICE BSD</span>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-brand-group">
+      <a class="brand" href="#top" aria-label="Cominova home">
+        <img src="img/logo.png" alt="" width="200">
+      </a>
+      <button
+        class="music-toggle"
+        id="music-toggle"
+        type="button"
+        aria-label="Nyalakan backsound"
+        aria-pressed="false"
+        title="Nyalakan backsound"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18V5l12-2v13M9 8l12-2M9 18a3 3 0 1 1-3-3c1.66 0 3 1.34 3 3Zm12-2a3 3 0 1 1-3-3c1.66 0 3 1.34 3 3Z"/>
+        </svg>
+      </button>
+      <span class="music-status" id="music-status" role="status" aria-live="polite" hidden></span>
     </div>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <img src = "img/Cominova Logo.png" alt="Cominova Logo" width="200">
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#events">Events</a></li>
-                <li><a href="#tickets">Tickets</a></li>
-                <li><a href="#circle">Circle</a></li>
-                <li><a href="#catalog">Catalog</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <a href="#tickets" class="btn-nav-ticket">Get Tickets</a>
-                <button class="hamburger" id="hamburger" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
+    <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+      <i></i>
+      <i></i>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#about">About</a>
+      <a href="#events">What's on</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#circles">Circles</a>
+      <a href="#booth">Booth Registration</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#venue">Venue</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-ticket" href="ticket.html">Get tickets <span>↗</span></a>
     </nav>
+  </header>
+  <audio id="background-audio" src="audio/backsound.mp3" loop preload="none"></audio>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-noise"></div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="title-line">COMIC</span>
-                <span class="title-line accent">TRINOVA</span>
-            </h1>
-            <p class="hero-subtitle">
-                Pameran & pasar kreatif terbesar di Indonesia untuk doujinshi, 
-                komik indie, ilustrasi, dan karya kreatif pop culture.
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          ASIAN POP CULTURE FESTIVAL, LIVE IN INDONESIA
+        </div>
+        <h1>
+          UNLEASH YOUR <em>CREATIVE</em><br>
+          <span style="color: #d8f36a">UNIVERSE</span>
+          <span class="title-star">✳</span>
+        </h1>
+        <p class="hero-lead">
+          Where fandoms come alive. Temukan kreator, karya eksklusif, cosplay, dan komunitas yang membuat dunia pop culture semakin seru.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="ticket.html">Explore tickets <span>↗</span></a>
+          <a class="text-link" href="#events">Discover the event <span>↓</span></a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>15—16</strong>
+            <span>MAY 2027</span>
+          </div>
+          <div class="meta-divider"></div>
+          <div>
+            <strong>ICE BSD</strong>
+            <span>TANGERANG, ID</span>
+          </div>
+          <div class="meta-divider"></div>
+          <div>
+            <strong>10:00—19:00</strong>
+            <span>WIB / DAILY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract Cominova festival artwork">
+        <div class="art-ring"></div>
+        <div class="art-sun"></div>
+        <div class="art-orb"></div>
+        <div class="hero-char">
+         <img src="img/iofi1.png" class="character char1" alt="char1">
+         <img src="img/moona.png" class="character char2" alt="char2">
+         <img src="img/risu.png" class="character char3" alt="char3">
+        </div>
+        <div class="hero-sticker">
+         <div class="art-sticker1">AYUNDA<br>RISU</div>
+         <div class="art-sticker2">MOONA<br>HOSHINOVA</div>
+         <div class="art-sticker3">AIRANI<br>IOFIFTEEN</div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+        <span>01 / 08</span>
+      </div>
+    </section>
+
+    <!-- Category Ticker -->
+    <section class="ticker" aria-label="Cominova categories">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>✳ ARTIST ALLEY ✳</span>
+          <span>✳ DOUJINSHI MARKET ✳</span>
+          <span>✳ COSPLAY ✳</span>
+          <span>✳ INDIE COMICS ✳</span>
+          <span>✳ GAMING ZONE ✳</span>
+          <span>✳ POP CULTURE ✳</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>✳ ARTIST ALLEY ✳</span>
+          <span>✳ DOUJINSHI MARKET ✳</span>
+          <span>✳ COSPLAY ✳</span>
+          <span>✳ INDIE COMICS ✳</span>
+          <span>✳ GAMING ZONE ✳</span>
+          <span>✳ POP CULTURE ✳</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / The Story (About) -->
+    <section class="section about-section" id="about">
+      <div class="section-kicker">01 / THE STORY</div>
+
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow dark-eyebrow">NOT JUST AN EVENT</p>
+          <h2>
+            YOUR PEOPLE.<br>
+            YOUR <span class="outlined">PASSION.</span><br>
+            YOUR UNIVERSE.
+          </h2>
+        </div>
+
+        <div class="about-text">
+          <p class="big-copy">
+            Cominova adalah ruang temu bagi kreator independen, seniman, dan penggemar budaya pop untuk berbagi karya, cerita, dan inspirasi.
+          </p>
+          <p>
+            Dari doujinshi, komik indie, ilustrasi, merchandise original, hingga cosplay. Datang untuk menemukan sesuatu yang baru, pulang membawa cerita yang tak terlupakan.
+          </p>
+          <a class="under-link" href="#circles">Meet the community <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-purple">
+          <span class="feature-number">01</span>
+          <div class="feature-icon">✎</div>
+          <h3>Artist Alley</h3>
+          <p>Temukan karya original, print, dan merchandise dari kreator independen.</p>
+          <span class="feature-arrow">↗</span>
+        </article>
+
+        <article class="feature-card feature-orange">
+          <span class="feature-number">02</span>
+          <div class="feature-icon">▤</div>
+          <h3>Doujinshi Market</h3>
+          <p>Jelajahi komik, zine, dan karya komunitas dari berbagai fandom.</p>
+          <span class="feature-arrow">↗</span>
+        </article>
+
+        <article class="feature-card feature-lime">
+          <span class="feature-number">03</span>
+          <div class="feature-icon">♫</div>
+          <h3>Main Stage</h3>
+          <p>Talkshow kreator, screening, kompetisi cosplay, dan live performance.</p>
+          <span class="feature-arrow">↗</span>
+        </article>
+
+        <article class="feature-card feature-blue">
+          <span class="feature-number">04</span>
+          <div class="feature-icon">▣</div>
+          <h3>Gaming Zone</h3>
+          <p>Main bareng dan temukan pengalaman gaming indie serta retro.</p>
+          <span class="feature-arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / The Line-up (Events & Schedule) -->
+    <section class="section events-section" id="events">
+      <div class="section-kicker light-kicker">02 / THE LINE-UP</div>
+
+      <div class="section-heading light-heading">
+        <div>
+          <p class="eyebrow">TWO DAYS. INFINITE STORIES.</p>
+          <h2>WHAT'S <em>ON?</em></h2>
+        </div>
+        <p>Atur harimu, pilih panggung favoritmu, dan jangan sampai melewatkan momen seru di Cominova.</p>
+      </div>
+
+      <div class="day-switch" role="tablist" aria-label="Pilih hari acara">
+        <button class="day-tab active" type="button" data-day="day1" role="tab" aria-selected="true">
+          DAY 01 <small>SAT · 15 MAY</small>
+        </button>
+        <button class="day-tab" type="button" data-day="day2" role="tab" aria-selected="false">
+          DAY 02 <small>SUN · 16 MAY</small>
+        </button>
+      </div>
+
+      <div class="schedule" id="schedule" aria-live="polite"></div>
+      <p class="schedule-note">
+        * Jadwal merupakan informasi yang tercantum pada materi website saat ini dan dapat berubah. Konfirmasi lineup resmi sebelum publikasi.
+      </p>
+    </section>
+
+    <!-- 03 / Your Access (Tickets) -->
+    <section class="section tickets-section" id="tickets">
+      <div class="section-kicker">03 / YOUR ACCESS</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">PICK YOUR EXPERIENCE</p>
+          <h2>GET IN.<br><em>STAY INSPIRED.</em></h2>
+        </div>
+        <p>Siapkan diri untuk dua hari penuh karya, komunitas, dan pengalaman baru.</p>
+      </div>
+
+      <div class="ticket-grid">
+        <article class="ticket-card">
+          <div class="ticket-top">
+            <span>SATURDAY ACCESS</span>
+            <span>01</span>
+          </div>
+          <h3>1-Day Pass (Saturday)</h3>
+          <div class="price">Rp 45.000</div>
+          <p class="price-note">/ Sabtu, 15 Mei 2027</p>
+          <ul>
+            <li>Akses 1 hari penuh</li>
+            <li>Akses semua area pameran</li>
+            <li>Wristband eksklusif</li>
+            <li>Event booklet</li>
+            <li>Goodie bag</li>
+          </ul>
+          <a class="btn btn-outline" href="ticket.html">Beli tiket <span>↗</span></a>
+        </article>
+
+        <article class="ticket-card ticket-featured">
+          <div class="ticket-badge">BEST VALUE</div>
+          <div class="ticket-top">
+            <span>THE FULL EXPERIENCE</span>
+            <span>03</span>
+          </div>
+          <h3>2-Day Pass</h3>
+          <div class="price">Rp 75.000</div>
+          <p class="price-note">/ akses dua hari</p>
+          <ul>
+            <li>Akses 2 hari penuh</li>
+            <li>Akses semua area pameran</li>
+            <li>Wristband eksklusif</li>
+            <li>Event booklet</li>
+            <li>Goodie bag</li>
+            <li>Priority entry</li>
+          </ul>
+          <a class="btn btn-dark" href="ticket.html">Beli tiket <span>↗</span></a>
+        </article>
+
+        <article class="ticket-card">
+          <div class="ticket-top">
+            <span>SUNDAY ACCESS</span>
+            <span>02</span>
+          </div>
+          <h3>1-Day Pass (Sunday)</h3>
+          <div class="price">Rp 45.000</div>
+          <p class="price-note">/ Minggu, 16 Mei 2027</p>
+          <ul>
+            <li>Akses 1 hari penuh</li>
+            <li>Akses semua area pameran</li>
+            <li>Wristband eksklusif</li>
+            <li>Event booklet</li>
+            <li>Goodie bag</li>
+          </ul>
+          <a class="btn btn-outline" href="ticket.html">Beli tiket <span>↗</span></a>
+        </article>
+      </div>
+
+      <p class="fine-print">
+        Harga dan benefit mengikuti informasi yang tersedia pada website awal. Tombol diarahkan ke kontak karena tautan pembelian resmi perlu dikonfirmasi.
+      </p>
+    </section>
+
+    <!-- 04 / The Creators (Circles Catalog) -->
+    <section class="section circles-section" id="circles">
+      <div class="section-kicker">04 / THE CREATORS</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">FIND YOUR NEXT FAVORITE</p>
+          <h2>MEET THE <em>CIRCLES.</em></h2>
+        </div>
+        <p>Kenali karya para kreator dan temukan sesuatu yang ingin kamu bawa pulang.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="circle-search" type="search" placeholder="Cari circle, karya, atau kategori..." aria-label="Cari circle">
+        </label>
+
+        <div class="filter-list" role="group" aria-label="Filter kategori">
+          <button class="filter active" type="button" data-filter="All">All</button>
+          <button class="filter" type="button" data-filter="Illustration">Illustration</button>
+          <button class="filter" type="button" data-filter="Goods">Goods</button>
+          <button class="filter" type="button" data-filter="Doujinshi">Doujinshi</button>
+          <button class="filter" type="button" data-filter="Original">Original</button>
+        </div>
+      </div>
+
+      <div class="circle-grid" id="circle-grid"></div>
+      <p class="catalog-note">
+        Contoh circle dan kategori diambil dari sampleworks yang tampil pada website awal. Daftar peserta resmi dapat diperbarui kemudian.
+      </p>
+      <a
+        class="under-link"
+        href="https://assets.comifuro.workers.dev/floormap_circle_list_CF23.pdf#page=1.00"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Lihat denah booth circle (PDF) <span>↗</span>
+      </a>
+    </section>
+
+    <!-- 05 / Join the Creative Market (Booth / Circle Registration) -->
+    <section class="section register-section" id="booth">
+      <div class="section-kicker">05 / JOIN THE CREATIVE MARKET</div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">YOUR WORK DESERVES A SPACE</p>
+          <h2>BRING YOUR<br><em>MASTERPIECE TO LIFE.</em></h2>
+        </div>
+  
+      </div>
+
+      <div class="register-layout register-description">
+        <div class="register-aside">
+          <h3>BUAT KARYAMU<br>LEBIH DIKENAL.</h3>
+          <p>
+            Punya karya original, komik, ilustrasi, merchandise, atau brand kreatif? Ambil ruangmu di Creative Market Cominova dan bertemu langsung dengan komunitas yang memiliki minat yang sama.
+          </p>
+          <div class="register-facts">
+            <div><span>PENDAFTARAN DIBUKA</span><strong>1 April 2027</strong></div>
+            <div><span>PENDAFTARAN DITUTUP</span><strong>13 May 2027</strong></div>
+            <div><span>BIAYA BOOTH</span><strong>Mulai dari Rp. 500.000</strong></div>
+          </div>
+        </div>
+        <div class="register-callout-wrap">
+          <img class="register-chibi" src="img/chibi.png" alt="Tiga karakter chibi Cominova">
+          <div class="register-callout">
+            <span class="callout-label">CREATIVE MARKET / BOOTH</span>
+            <h3>DAFTARKAN<br><em>BOOTH-MU.</em></h3>
+            <p>
+              Tim Cominova akan membantu menemukan format booth yang sesuai dengan kebutuhanmu, mulai dari pilihan ruang, kebutuhan display, hingga informasi biaya dan seleksi peserta.
             </p>
-            <div class="hero-date">
-                <div class="date-icon"><i class="fas fa-calendar-alt"></i></div>
-                <div class="date-info">
-                    <span class="date-label">SAVE THE DATE</span>
-                    <span class="date-value">15 - 16 May 2027</span>
-                </div>
-            <div class="hero-buttons">
-                <a href="#tickets" class="btn btn-primary">
-                    <i class="fas fa-ticket-alt"></i> Beli Tiket
-                </a>
-            </div>
-            </div>
+            <a class="btn btn-dark" href="booth.html">Daftar booth <span>↗</span></a>
+          </div>
         </div>
-        <div class="hero-scroll">
-            <a href="#about"><i class="fas fa-chevron-down"></i></a>
-        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">About</span>
-                <h2 class="section-title">Apa itu <span class="accent">Cominova ?</span></h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-content">
-                    <p class="about-text">
-                        <strong>Comic Trinova (Cominova)</strong> adalah pameran dan pasar kreatif terbesar di Indonesia 
-                        yang didedikasikan untuk para kreator independen, seniman, dan penggemar budaya pop Jepang 
-                        serta karya kreatif lokal.
-                    </p>
-                    <p class="about-text">
-                        Dari doujinshi, komik indie, ilustrasi, merchandise original, hingga cosplay — 
-                        Cominova menjadi rumah bagi ribuan kreator dan puluhan ribu pengunjung setiap edisinya.
-                    </p>
-                </div>
-                <div class="about-features">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
-                        <div class="feature-info">
-                            <h3>Artist Alley</h3>
-                            <p>Temukan karya original dari ratusan seniman berbakat Indonesia.</p>
-                        </div>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
-                        <div class="feature-info">
-                            <h3>Doujinshi Market</h3>
-                            <p>Pasar doujinshi terlengkap dengan berbagai genre dan fandom.</p>
-                        </div>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-music"></i></div>
-                        <div class="feature-info">
-                            <h3>Main Stage</h3>
-                            <p>Nikmati pertunjukan anisong, talkshow kreator, dan penampilan cosplay.</p>
-                        </div>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
-                        <div class="feature-info">
-                            <h3>Gaming Zone</h3>
-                            <p>Area bermain game indie dan retro favorit para gamers.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- 06 / The Vibe (Gallery) -->
+    <section class="gallery-section" id="gallery">
+      <div class="section section-gallery-inner">
+        <div class="section-kicker light-kicker">06 / THE VIBE</div>
+
+        <div class="section-heading light-heading">
+          <div>
+            <p class="eyebrow">A LITTLE PREVIEW</p>
+            <h2>CREATIVITY<br>IN <em>EVERY FORM.</em></h2>
+          </div>
+          <p>Potongan suasana kreatif Cominova. Setiap karya punya cerita, setiap kreator punya dunia.</p>
         </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-tile gallery-one">
+            <img src="img/gambar3.png" alt="Cominova main stage illustration">
+          </div>
+
+          <div class="gallery-tile gallery-two">
+            <img src="img/wcg.jpeg" alt="Karya komik Cominova">
+          </div>
+
+          <div class="gallery-tile gallery-three">
+            <img src="img/gambar4.png" alt="Komunitas kreator Cominova">
+          </div>
+
+          <div class="gallery-tile gallery-four">
+            <img src="img/gambar5.png" alt="Karya desain Cominova">
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Events Section -->
-    <section id="events" class="section events">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Events</span>
-                <h2 class="section-title">Jadwal Acara</h2>
-                <p class="section-desc">Jangan lewatkan berbagai acara menarik di Comic Trinova!</p>
-            </div>
-            <div class="events-timeline">
-                <div class="timeline-item" data-aos="fade-right">
-                    <div class="timeline-marker">
-                        <span>DAY 1</span>
-                    </div>
-                    <div class="timeline-content">
-                        <h1> Main Stage Schedule</h1>
-                        <h3>Sabtu, 15 May 2027</h3>
-                        <div class="event-list">
-                            <div class="event-item">
-                                <span class="event-time">10:30 - 11:00</span>
-                                <div class="event-detail">
-                                    <h4>Opening Speech</h4>
-                                    <p>Q&A Session With Gilang Novrizal san</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">11:30 - 12:30</span>
-                                <div class="event-detail">
-                                    <h4>Muse Indonesia</h4>
-                                    <p>Anime Screening Wandering Witch Elaina S2</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">13:00 - 14:00</span>
-                                <div class="event-detail">
-                                    <h4>Bang Dream! Girls Band Party!</h4>
-                                    <p>Talk Stage with Aiba Aina (Voice of  Yukina Minato)</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">14:20 - 15:30</span>
-                                <div class="event-detail">
-                                    <h4>Cosplay Competition</h4>
-                                    <p>Cosplay competition for public</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">15:30 - 17:30</span>
-                                <div class="event-detail">
-                                    <h4>Closed</h4>
-                                    <p>Main Stage Hall 6 closed for public</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">17:30 - 19:00</span>
-                                <div class="event-detail">
-                                    <h4>Concert</h4>
-                                    <p>Band Dream! Girls Band Party! Live Performance Roselia</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- 07 / Find Us (Venue) -->
+    <section class="section venue-section" id="venue">
+      <div class="section-kicker">07 / FIND US</div>
 
-                <div class="timeline-item" data-aos="fade-left">
-                    <div class="timeline-marker">
-                        <span>DAY 2</span>
-                    </div>
-                    <div class="timeline-content">
-                        <h1> Main Stage Schedule</h1>
-                        <h3> Minggu, 16 May 2027</h3>
-                        <div class="event-list">
-                            <div class="event-item">
-                                <span class="event-time">12:00 - 13:00</span>
-                                <div class="event-detail">
-                                    <h4>Hololive Talkshow</h4>
-                                    <p>Talk Stage with Motoaki Yanigo (Yagoo)</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">13:30 - 14:30</span>
-                                <div class="event-detail">
-                                    <h4>Hotpot Cinema</h4>
-                                    <p>Animation talkshow with Hotpot Cinema</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">13:00 - 14:00</span>
-                                <div class="event-detail">
-                                    <h4>Stage Talkshow</h4>
-                                    <p>Ploopy animation : from sketch to screen</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">14:20 - 15:30</span>
-                                <div class="event-detail">
-                                    <h4>Stage Panel</h4>
-                                    <p>Vestia Zeta & Kaela Kovalskia Talkshow</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">16:30 - 17:30</span>
-                                <div class="event-detail">
-                                    <h4>Closed</h4>
-                                    <p>Main Stage Hall 6 closed for public</p>
-                                </div>
-                            </div>
-                            <div class="event-item">
-                                <span class="event-time">17:30 - 19:00</span>
-                                <div class="event-detail">
-                                    <h4>Concert</h4>
-                                    <p>Hololive Indonesia 7th anniversary Live</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="venue-grid">
+        <div>
+          <p class="eyebrow dark-eyebrow">SAVE THE LOCATION</p>
+          <h2>MEET YOU<br>AT <em>THE VENUE.</em></h2>
+          <p class="venue-desc">Dua hari penuh kreativitas di salah satu pusat pameran terbesar di Indonesia.</p>
+          <a
+            class="btn btn-dark"
+            href="https://maps.google.com/?q=ICE+BSD+City"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps <span>↗</span>
+          </a>
         </div>
-    </section>
 
-    <!-- Tickets Section -->
-    <section id="tickets" class="section tickets">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Tickets</span>
-                <h2 class="section-title"> DAPATKAN TIKETMU </h2>
-                <p class="section-desc">Pilih paket tiket yang sesuai untuk pengalaman Cominova terbaikmu!</p>
+        <div class="venue-card">
+          <div class="venue-graphic">
+            <div class="map-grid"></div>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.7161024641487!2d106.63391602499065!3d-6.3009849936881706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69fb535f152305%3A0x34406ed8b098f478!2sIndonesia%20Convention%20Exhibition%20(ICE)%20Banten!5e0!3m2!1sid!2sid!4v1795939633788!5m2!1sid!2sid
+            "referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>  
+          </div>
+
+          <div class="venue-details">
+            <div>
+              <span>LOCATION</span>
+              <strong>ICE BSD, Tangerang Selatan</strong>
+              <small>Jl. BSD Grand Boulevard Raya No. 1, Pagedangan, Kabupaten Tangerang, Banten 15339</small>
             </div>
-            <div class="ticket-grid">
-                <div class="ticket-card featured">
-                    <div class="ticket-ribbon">POPULER</div>
-                    <div class="ticket-header">
-                        <h3>1-Day Pass</h3>
-                        <div class="ticket-price">
-                            <span class="currency">Rp</span>
-                            <span class="amount">45.000</span>
-                        </div>
-                        <span class="ticket-per">/ 1 hari</span>
-                    </div>
-                    <ul class="ticket-features">
-                        <li><i class="fas fa-check"></i> Akses 1 hari penuh</li>
-                        <li><i class="fas fa-check"></i> Akses semua area pameran</li>
-                        <li><i class="fas fa-check"></i> Wristband eksklusif</li>
-                        <li><i class="fas fa-check"></i> Event booklet</li>
-                        <li class="disabled"><i class="fas fa-times"></i> Goodie bag</li>
-                        <li class="disabled"><i class="fas fa-times"></i> Priority entry</li>
-                    </ul>
-                    <a href="https://www.ticket2u.id/event/52502/comic-frontier-23" target="_blank" class="btn btn-ticket">Beli Sekarang</a>
-                </div>
-                <div class="ticket-card featured">
-                    <div class="ticket-ribbon">BEST VALUE</div>
-                    <div class="ticket-header">
-                        <h3>2-Day Pass</h3>
-                        <div class="ticket-price">
-                            <span class="currency">Rp</span>
-                            <span class="amount">75.000</span>
-                        </div>
-                        <span class="ticket-per">/ 2 hari</span>
-                    </div>
-                    <ul class="ticket-features">
-                        <li><i class="fas fa-check"></i> Akses 2 hari penuh</li>
-                        <li><i class="fas fa-check"></i> Akses semua area pameran</li>
-                        <li><i class="fas fa-check"></i> Wristband eksklusif</li>
-                        <li><i class="fas fa-check"></i> Event booklet</li>
-                        <li><i class="fas fa-check"></i> Goodie bag CN24</li>
-                        <li class="disabled"><i class="fas fa-times"></i> Priority entry</li>
-                    </ul>
-                    <a href="https://www.ticket2u.id/event/52502/comic-frontier-23" target="_blank" class="btn btn-ticket">Beli Sekarang</a>
-                </div>
-                <div class="ticket-card premium">
-                    <div class="ticket-ribbon">PREMIUM</div>
-                    <div class="ticket-header">
-                        <h3>VIP Pass</h3>
-                        <div class="ticket-price">
-                            <span class="currency">Rp</span>
-                            <span class="amount">150.000</span>
-                        </div>
-                        <span class="ticket-per">/ 2 hari</span>
-                    </div>
-                    <ul class="ticket-features">
-                        <li><i class="fas fa-check"></i> Akses 2 hari penuh</li>
-                        <li><i class="fas fa-check"></i> Akses semua area pameran</li>
-                        <li><i class="fas fa-check"></i> Wristband eksklusif VIP</li>
-                        <li><i class="fas fa-check"></i> Event booklet + poster</li>
-                        <li><i class="fas fa-check"></i> Goodie bag premium</li>
-                        <li><i class="fas fa-check"></i> Priority entry</li>
-                    </ul>
-                    <a href="https://www.ticket2u.id/event/52502/comic-frontier-23"target="_blank" class="btn btn-ticket">Beli Sekarang</a>
-                </div>
+            <div>
+              <span>DATE &amp; TIME</span>
+              <strong>15—16 May 2027</strong>
+              <small>10:00—19:00 WIB · Hall 6–10</small>
             </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Circle Registration Section -->
-    <section id="circle" class="section circle">
-        <div class="container">
-            <div class="circle-banner">
-                <div class="circle-content">
-                    <span class="section-badge">Circle Registration</span>
-                    <h2>Daftarkan <span class="accent">Booth-mu</span> di CN24!</h2>
-                    <p>
-                        Apakah kamu kreator doujinshi, ilustrator, atau pembuat merchandise? 
-                        Bergabunglah bersama ratusan circle lainnya di Comic Trinova!
-                    </p>
-                    <div class="circle-info-grid">
-                        <div class="circle-info-item">
-                            <i class="fas fa-calendar-check"></i>
-                            <div>
-                                <strong>Pendaftaran Dibuka</strong>
-                                <span>1 April 2027</span>
-                            </div>
-                        </div>
-                        <div class="circle-info-item">
-                            <i class="fas fa-calendar-times"></i>
-                            <div>
-                                <strong>Pendaftaran Ditutup</strong>
-                                <span>13 May 2027</span>
-                            </div>
-                        </div>
-                        <div class="circle-info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Lokasi</strong>
-                                <span>ICE BSD, Tangerang Selatan</span>
-                            </div>
-                        </div>
-                        <div class="circle-info-item">
-                            <i class="fas fa-money-bill-wave"></i>
-                            <div>
-                                <strong>Biaya Booth</strong>
-                                <span>Mulai dari Rp 750.000</span>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="circle-registration.html" class="btn btn-primary btn-lg">
-                        <i class="fas fa-pen-nib"></i> Daftar Circle Sekarang
-                    </a>
-                </div>
-                <div class="circle-art">
-                    <div class="art-placeholder">
-                        <img src = "img/gambar.png" alt="Circle Art Preview">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Web Catalog Section -->
-    <section id="catalog" class="section catalog">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Web Catalog</span>
-                <h2 class="section-title">Katalog Circle</h2>
-                <p class="section-desc">Jelajahi circle-circle yang akan hadir di Cominova CN24</p>
-            </div>
-            
-            <!-- Search & Filter -->
-            <div class="catalog-search">
-                <div class="search-bar">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="catalogSearch" placeholder="Cari berdasarkan nama circle, fandom, atau kode booth...">
-                </div>
-                <div class="filter-tags">
-                    <button class="filter-tag active" data-filter="all">Semua</button>
-                    <button class="filter-tag" data-filter="anime">Anime</button>
-                    <button class="filter-tag" data-filter="manga">Manga</button>
-                    <button class="filter-tag" data-filter="game">Game</button>
-                    <button class="filter-tag" data-filter="vtuber">VTuber</button>
-                    <button class="filter-tag" data-filter="original">Original</button>
-                </div>
-            </div>
-
-            <!-- Catalog Grid -->
-            <div class="catalog-grid" id="catalogGrid">
-                <!-- Cards will be generated by JS -->
-            </div>
-
-            <div class="catalog-more">
-                <a href="#" class="btn btn-outline">
-                    <i class="fas fa-th"></i> Lihat Semua Circle
-                </a>
-                <a href="https://assets.comifuro.workers.dev/floormap_circle_list_CF23.pdf" target="_blank" class="btn btn-outline">
-                    <i class="fas fa-map"></i> Floor Map
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery / Sampleworks Section -->
-    <section id="gallery" class="section gallery">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Gallery</span>
-                <h2 class="section-title">Sampleworks Feed</h2>
-                <p class="section-desc">Intip preview karya dari para circle yang akan hadir!</p>
-            </div>
-            <div class="gallery-grid" id="galleryGrid">
-                <div class="gallery-item tall" data-category="illustration">
-                    <div class="gallery-placeholder" style="background-image: url('img/robin.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Egan Nursavero</span>
-                        <span class="gallery-title">Original Illustration</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-category="doujinshi">
-                    <div class="gallery-placeholder" style="background-image: url('img/kyou.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: KyouHobbyShop</span>
-                        <span class="gallery-title">Official Merchandise</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-category="merchandise">
-                    <div class="gallery-placeholder" style="background-image: url('img/nanaken2.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Nanaken</span>
-                        <span class="gallery-title">Artbook, Goods</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-category="merchandise">
-                    <div class="gallery-placeholder" style="background-image: url('img/nanaken3.jpg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Nanaken</span>
-                        <span class="gallery-title">Artbook, Goods</span>
-                    </div>
-                </div>
-                <div class="gallery-item wide" data-category="illustration">
-                    <div class="gallery-placeholder" style="background-image: url('img/nanaken.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Neon Canvas</span>
-                        <span class="gallery-title">Akrlik standee, Keychain, Doujinshi</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-category="doujinshi">
-                    <div class="gallery-placeholder" style="background-image: url('img/oishikunare.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Oishikunare</span>
-                        <span class="gallery-title">Doujinshi, Sticker, Postcard</span>
-                    </div>
-                </div>
-                <div class="gallery-item tall" data-category="illustration">
-                    <div class="gallery-placeholder"style="background-image: url('img/miyabi.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Dream Atelier</span>
-                        <span class="gallery-title">OC Commission Art</span>
-                    </div>
-                </div>
-                <div class="gallery-item tall" data-category="merchandise">
-                    <div class="gallery-placeholder" style="background-image: url('img/gramed.jpeg'); background-size: cover; background-position: center;">
-                    </div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Phoenix Gramedia</span>
-                        <span class="gallery-title">Artbook, Manga, Goods</span>
-                    </div>
-                </div>
-                <div class="gallery-item tall" data-category="illustration">
-                    <div class="gallery-placeholder" style="background-image: url('img/yumekawa.jpeg'); background-size: cover; background-position: center;"></div>
-                    <div class="gallery-overlay">
-                        <span class="gallery-circle">Circle: Yumekawaya</span>
-                        <span class="gallery-title">Goods</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Venue / Location Section -->
-    <section id="venue" class="section venue">
-        <div class="container">
-            <div class="venue-card">
-                <div class="venue-info">
-                    <span class="section-badge">Venue</span>
-                    <h2>ICE BSD, Tangerang Selatan</h2>
-                    <p class="venue-address">
-                        <i class="fas fa-map-marker-alt"></i> 
-                        Jl. BSD Grand Boulevard Raya No.1, Pagedangan, Kec. Pagedangan, Kabupaten Tangerang, Banten 15339, Indonesia
-                    </p>
-                    <div class="venue-details">
-                        <div class="venue-detail-item">
-                            <i class="fas fa-door-open"></i>
-                            <span>Hall 6, 7, 8, 9, 10</span>
-                        </div>
-                        <div class="venue-detail-item">
-                            <i class="fas fa-clock"></i>
-                            <span>10:00 - 19:00 WIB</span>
-                        </div>
-                        <div class="venue-detail-item">
-                            <i class="fas fa-parking"></i>
-                            <span>Parking Available</span>
-                        </div>
-                        <div class="venue-detail-item">
-                            <i class="fas fa-train"></i>
-                            <span>Near Cisauk Station</span>
-                        </div>
-                    </div>
-                    <a href="https://maps.app.goo.gl/icd8Efd52a3RCkDy6" target="_blank" class="btn btn-primary">
-                        <i class="fas fa-directions"></i> Google Maps
-                    </a>
-                </div>
-                <div class="venue-map">
-                    <div class="map-placeholder">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.720418806193!2d106.63387677414862!3d-6.300420193688707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69fb535f152305%3A0x34406ed8b098f478!2sIndonesia%20Convention%20Exhibition%20(ICE)%20Banten!5e0!3m2!1sid!2sid!4v1794100890323!5m2!1sid!2sid" width="500" height="400" style="border:0; border-radius: 2%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Contact</span>
-                <h2 class="section-title">Hubungi Kami</h2>
-                <p class="section-desc">Punya pertanyaan? Jangan ragu untuk menghubungi tim Cominova!</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-form-container">
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="Masukkan email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subjek</label>
-                            <select id="subject" name="subject" required>
-                                <option value="">Pilih subjek</option>
-                                <option value="general">Pertanyaan Umum</option>
-                                <option value="ticket">Tiket</option>
-                                <option value="circle">Pendaftaran Circle</option>
-                                <option value="sponsor">Sponsorship</option>
-                                <option value="press">Press / Media</option>
-                                <option value="other">Lainnya</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Pesan</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="fas fa-paper-plane"></i> Kirim Pesan
-                        </button>
-                    </form>
-                </div>
-                <div class="contact-info-container">
-                    <div class="contact-info-card">
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <h4>Email</h4>
-                                <p>ricky.novianto0690@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                            <div>
-                                <h4>Telepon</h4>
-                                <p>+62 21 1234 5678</p>
-                            </div>
-                        </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
-                            <div>
-                                <h4>Alamat</h4>
-                                <p>Jakarta, Indonesia</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <h4>Follow Us</h4>
-                        <div class="social-icons">
-                            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-                            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                            <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <div>
+          <p class="eyebrow">LET'S TALK</p>
+          <h2>GOT A<br><em>QUESTION?</em></h2>
+          <p>Butuh informasi tiket, kolaborasi, atau hal lainnya? Hubungi tim Cominova.</p>
         </div>
+
+        <div class="contact-panel">
+          <div class="contact-line">
+            <span>GENERAL INQUIRIES</span>
+            <strong>WhatsApp</strong>
+          </div>
+          <div class="contact-line">
+            <span>EVENT DATE</span>
+            <strong>15—16 May 2027</strong>
+          </div>
+          <div class="contact-line">
+            <span>LOCATION</span>
+            <strong>ICE BSD · Tangerang</strong>
+          </div>
+          <a class="btn btn-lime" href="https://lyza15.github.io/Cominova/#contact">
+            Contact Us <span>↗</span>
+          </a>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="footer-logo">
-                        <span>COMINOVA</span>
-                    </a>
-                    <p>Comic Trinova — Indonesia's biggest creative market for doujinshi, indie comics, illustrations, and pop culture works.</p>
-                    <div class="social-icons">
-                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#events">Events</a></li>
-                        <li><a href="#tickets">Tickets</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>For Circles</h4>
-                    <ul>
-                        <li><a href="#circle">Circle Registration</a></li>
-                        <li><a href="#catalog">Web Catalog</a></li>
-                        <li><a href="#">Rules & Guidelines</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Information</h4>
-                    <ul>
-                        <li><a href="#venue">Venue</a></li>
-                        <li><a href="#contact">Contact Us</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Comic Trinova (Cominova). All rights reserved.</p>
-                <p>Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> in Indonesia</p>
-            </div>
-        </div>
-    </footer>
+  <!-- Site Footer -->
+  <footer class="footer">
+    <a class="brand footer-brand" href="#hero" aria-label="Cominova home">
+      <span>
+      <img src="img/logo.png" alt="" width="200">
+      </span>
+    </a>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <p>Make your own universe.<br>See you in the creative playground.</p>
 
-    <script src="js/script.js"></script>
+    <div class="footer-bottom">
+      <span>© 2027 COMINOVA · COMIC TRINOVA</span>
+      <a href="#hero">BACK TO TOP ↑</a>
+      <span>MADE FOR CREATORS, BY CREATORS.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
